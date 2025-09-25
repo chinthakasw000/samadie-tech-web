@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechFix Pro - Computer Sales & Repair Services</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #010101;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #010101 0%, #FF0101 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(255, 1, 1, 0.3);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #FF0101;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            border: 1px solid transparent;
+        }
+
+        .nav-links a:hover {
+            background: #FF0101;
+            border: 1px solid white;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #FF0101 0%, #010101 100%);
+            color: white;
+            padding: 120px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="1.5" fill="rgba(255,1,1,0.2)"/><circle cx="40" cy="80" r="1" fill="rgba(255,255,255,0.1)"/></svg>');
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: slideInDown 1s ease-out;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            animation: slideInUp 1s ease-out;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: #FF0101;
+            color: white;
+            border: 2px solid #FF0101;
+            box-shadow: 0 4px 15px rgba(255, 1, 1, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-primary:hover {
+            background: white;
+            color: #FF0101;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 1, 1, 0.6);
+        }
+
+        .btn-secondary:hover {
+            background: #FF0101;
+            border-color: #FF0101;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 1, 1, 0.4);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #010101;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #FF0101;
+            border-radius: 2px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(1, 1, 1, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 1, 1, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 1, 1, 0.2);
+            border-color: #FF0101;
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #FF0101;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #010101;
+        }
+
+        .service-card p {
+            color: #333;
+        }
+
+        /* Products Section */
+        .products {
+            padding: 80px 0;
+            background: #010101;
+            color: white;
+        }
+
+        .products .section-title {
+            color: white;
+        }
+
+        .products .section-title::after {
+            background: #FF0101;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(255, 1, 1, 0.2);
+            border: 2px solid transparent;
+        }
+
+        .product-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 1, 1, 0.4);
+            border-color: #FF0101;
+        }
+
+        .product-image {
+            height: 200px;
+            background: linear-gradient(45deg, #FF0101, #010101);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            color: #010101;
+        }
+
+        .product-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #010101;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #FF0101;
+            margin: 0.5rem 0;
+        }
+
+        /* About Section */
+        .about {
+            padding: 80px 0;
+            background: white;
+            color: #010101;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #010101;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            color: #333;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 1rem;
+            background: #010101;
+            color: white;
+            border-radius: 10px;
+            border: 2px solid #FF0101;
+            transition: all 0.3s ease;
+        }
+
+        .stat:hover {
+            background: #FF0101;
+            transform: scale(1.05);
+        }
+
+        .stat h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: #FF0101;
+        }
+
+        .stat:hover h3 {
+            color: white;
+        }
+
+        .about-image {
+            background: #010101;
+            padding: 3rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid #FF0101;
+        }
+
+        .about-image h3 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .about-image p {
+            color: #ccc;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #010101 0%, #FF0101 100%);
+            color: white;
+        }
+
+        .contact .section-title {
+            color: white;
+        }
+
+        .contact .section-title::after {
+            background: white;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            border-left: 4px solid white;
+        }
+
+        .contact-item span {
+            margin-right: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: white;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: white;
+            background: rgba(255, 255, 255, 0.2);
+            outline: none;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .form-group select option {
+            background: #010101;
+            color: white;
+        }
+
+        .contact-info ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .contact-info ul li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .contact-info ul li:before {
+            content: '✅';
+            margin-right: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #010101;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            border-top: 3px solid #FF0101;
+        }
+
+        footer p {
+            color: #ccc;
+        }
+
+        /* Animations */
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #010101;
+                flex-direction: column;
+                padding: 1rem;
+                border-top: 2px solid #FF0101;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 3px 0;
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+
+        .menu-toggle:hover span {
+            background: #FF0101;
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+        }
+
+        /* Special Effects */
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(255, 1, 1, 0.5);
+        }
+
+        /* Scroll Animation Classes */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">🔧 TechFix Pro</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Your Tech Solution Hub</h1>
+            <p>Professional computer and laptop sales, repairs, and accessories. Fast, reliable, and affordable tech services for all your needs.</p>
+            <div class="cta-buttons">
+                <a href="#services" class="btn btn-primary">Our Services</a>
+                <a href="#products" class="btn btn-secondary">Shop Products</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Our Expert Services</h2>
+            <div class="services-grid">
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon">💻</div>
+                    <h3>Laptop Repair</h3>
+                    <p>Professional laptop repair services including screen replacement, keyboard fixes, battery replacement, and hardware upgrades.</p>
+                </div>
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon">🖥️</div>
+                    <h3>PC Building & Repair</h3>
+                    <p>Custom PC builds, component upgrades, troubleshooting, and comprehensive desktop computer repair services.</p>
+                </div>
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon">🔧</div>
+                    <h3>Hardware Upgrades</h3>
+                    <p>RAM upgrades, SSD installations, graphics card replacements, and other hardware enhancement services.</p>
+                </div>
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon">🛡️</div>
+                    <h3>Virus Removal</h3>
+                    <p>Complete malware removal, system optimization, data recovery, and security software installation.</p>
+                </div>
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon">💾</div>
+                    <h3>Data Recovery</h3>
+                    <p>Professional data recovery services for damaged hard drives, corrupted files, and lost information.</p>
+                </div>
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon">🔌</div>
+                    <h3>Accessories & Parts</h3>
+                    <p>Wide selection of computer accessories, replacement parts, cables, and peripheral devices.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <h2 class="section-title">Featured Products</h2>
+            <div class="product-grid">
+                <div class="product-card animate-on-scroll">
+                    <div class="product-image">💻</div>
+                    <div class="product-info">
+                        <h3>Gaming Laptops</h3>
+                        <p class="price">From $899</p>
+                        <p>High-performance gaming laptops with latest graphics cards and processors.</p>
+                    </div>
+                </div>
+                <div class="product-card animate-on-scroll">
+                    <div class="product-image">🖥️</div>
+                    <div class="product-info">
+                        <h3>Desktop PCs</h3>
+                        <p class="price">From $599</p>
+                        <p>Custom-built desktop computers for work, gaming, and creative tasks.</p>
+                    </div>
+                </div>
+                <div class="product-card animate-on-scroll">
+                    <div class="product-image">🖱️</div>
+                    <div class="product-info">
+                        <h3>Gaming Peripherals</h3>
+                        <p class="price">From $29</p>
+                        <p>Gaming mice, keyboards, headsets, and other essential accessories.</p>
+                    </div>
+                </div>
+                <div class="product-card animate-on-scroll">
+                    <div class="product-image">📱</div>
+                    <div class="product-info">
+                        <h3>Mobile Accessories</h3>
+                        <p class="price">From $15</p>
+                        <p>Phone cases, chargers, screen protectors, and mobile device accessories.</p>
+                    </div>
+                </div>
+                <div class="product-card animate-on-scroll">
+                    <div class="product-image">💾</div>
+                    <div class="product-info">
+                        <h3>Storage Solutions</h3>
+                        <p class="price">From $49</p>
+                        <p>SSDs, hard drives, external storage, and backup solutions.</p>
+                    </div>
+                </div>
+                <div class="product-card animate-on-scroll">
+                    <div class="product-image">🔌</div>
+                    <div class="product-info">
+                        <h3>Cables & Adapters</h3>
+                        <p class="price">From $9</p>
+                        <p>USB cables, HDMI adapters, power supplies, and connectivity solutions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About TechFix Pro</h2>
+                    <p>With over 10 years of experience in the tech industry, TechFix Pro is your trusted partner for all computer and laptop needs. We specialize in professional repairs, custom builds, and providing high-quality tech products at competitive prices.</p>
+                    <p>Our certified technicians use the latest tools and genuine parts to ensure your devices receive the best care possible. From simple fixes to complex repairs, we handle it all with expertise and dedication.</p>
+                    <div class="stats">
+                        <div class="stat">
+                            <h3>5000+</h3>
+                            <p>Repairs Completed</p>
+                        </div>
+                        <div class="stat">
+                            <h3>98%</h3>
+                            <p>Customer Satisfaction</p>
+                        </div>
+                        <div class="stat">
+                            <h3>24hr</h3>
+                            <p>Quick Turnaround</p>
+                        </div>
+                        <div class="stat">
+                            <h3>3yr</h3>
+                            <p>Warranty Coverage</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div style="font-size: 5rem; margin-bottom: 1rem; color: #FF0101;">🔧</div>
+                    <h3>Professional Service</h3>
+                    <p>Expert technicians with years of experience in computer repair and maintenance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <div class="contact-item">
+                        <span>📍</span>
+                        <p>123 Tech Street, Digital City, DC 12345</p>
+                    </div>
+                    <div class="contact-item">
+                        <span>📞</span>
+                        <p>+1 (555) 123-TECH</p>
+                    </div>
+                    <div class="contact-item">
+                        <span>✉️</span>
+                        <p>info@techfixpro.com</p>
+                    </div>
+                    <div class="contact-item">
+                        <span>🕒</span>
+                        <p>Mon-Sat: 9AM-7PM, Sun: 11AM-5PM</p>
+                    </div>
+                    
+                    <h3 style="margin-top: 2rem;">Why Choose Us?</h3>
+                    <ul>
+                        <li>Free diagnostics and quotes</li>
+                        <li>Same-day service available</li>
+                        <li>Genuine parts and components</li>
+                        <li>Competitive pricing</li>
+                        <li>Expert certified technicians</li>
+                    </ul>
+                </div>
+                <div class="contact-form">
+                    <h3>Send us a Message</h3>
+                    <form>
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" placeholder="your@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" placeholder="Your Phone Number">
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Service Needed</label>
+                            <select id="service">
+                                <option value="">Select a service</option>
+                                <option value="laptop-repair">Laptop Repair</option>
+                                <option value="pc-repair">PC Repair</option>
+                                <option value="hardware-upgrade">Hardware Upgrade</option>
+                                <option value="virus-removal">Virus Removal</option>
+                                <option value="data-recovery">Data Recovery</option>
+                                <option value="consultation">Consultation</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" rows="4" placeholder="Describe your issue or requirements..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 TechFix Pro. All rights reserved. | Professional Computer & Laptop Services</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission handler
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you within 24 hours.');
+            this.reset();
+        });
+
+        // Mobile menu toggle
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuToggle.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+        });
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(1, 1, 1, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+                header.classList.add('glow-effect');
+            } else {
+                header.style.background = 'linear-gradient(135deg, #010101 0%, #FF0101 100%)';
+                header.style.backdropFilter = 'none';
+                header.classList.remove('glow-effect');
+            }
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add hover effects to stats
+        document.querySelectorAll('.stat').forEach(stat => {
+            stat.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.1) rotate(2deg)';
+            });
+            
+            stat.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1) rotate(0deg)';
+            });
+        });
+
+        // Add glow effect to buttons on hover
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                this.classList.add('glow-effect');
+            });
+            
+            btn.addEventListener('mouseleave', function() {
+                this.classList.remove('glow-effect');
+            });
+        });
+    </script>
+</body>
+</html>
